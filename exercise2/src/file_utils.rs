@@ -1,4 +1,5 @@
 use anyhow::Result;
+use base64::prelude::*;
 use std::fs;
 use std::path::Path;
 
@@ -7,8 +8,8 @@ use std::path::Path;
 /// * `input_file`: filename
 /// * returns: contents of file as byte Array
 pub fn read_from_file<P: AsRef<Path>>(input_file: P) -> Result<Vec<u8>> {
-    let data = fs::read(input_file)?;
-    Ok(data)
+  let data = fs::read(input_file)?;
+  Ok(data)
 }
 
 /// Write data into a file.
@@ -16,8 +17,8 @@ pub fn read_from_file<P: AsRef<Path>>(input_file: P) -> Result<Vec<u8>> {
 /// * `dest_file`: filename
 /// * `data`: byte Array to save
 pub fn write_to_file<P: AsRef<Path>>(dest_file: P, data: &[u8]) -> Result<()> {
-    fs::write(dest_file, data)?;
-    Ok(())
+  fs::write(dest_file, data)?;
+  Ok(())
 }
 
 /// Read contents from file and decode it base64.
@@ -25,8 +26,8 @@ pub fn write_to_file<P: AsRef<Path>>(dest_file: P, data: &[u8]) -> Result<()> {
 /// * `input_file`: filename
 /// * returns: decoded contents of file
 pub fn read_from_file_base64<P: AsRef<Path>>(input_file: P) -> Result<Vec<u8>> {
-    // TODO
-    todo!()
+  let data = fs::read(input_file)?;
+  BASE64_STANDARD.decode(&data).map_err(|e| e.into())
 }
 
 /// Encode data with base64 and write it into a file.
@@ -34,6 +35,7 @@ pub fn read_from_file_base64<P: AsRef<Path>>(input_file: P) -> Result<Vec<u8>> {
 /// * `dest_file`: filename
 /// * `data`: byte Array to encode and save
 pub fn write_to_file_base64<P: AsRef<Path>>(dest_file: P, data: &[u8]) -> Result<()> {
-    // TODO
-    todo!()
+  let encoded_data = BASE64_STANDARD.encode(data);
+  fs::write(dest_file, encoded_data)?;
+  Ok(())
 }
